@@ -188,6 +188,11 @@
   .sec-lead{margin-top:10px;font-size:17px;color:var(--ink-soft);line-height:1.65}
 
   /* card heading */
+  .steps{display:grid;gap:14px;margin-top:16px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.55}
+  .steps .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--violet-soft);color:var(--violet);font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+  .steps b{display:block;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+  .steps span.txt{color:var(--ink-soft);font-size:15.5px}
   .card h3{
     font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.01em;
     display:flex;align-items:center;gap:9px;
@@ -407,6 +412,15 @@
 
 <section class="block" aria-labelledby="class-info-title">
   <div class="wrap">
+    <div class="card">
+      <h3><span class="dot" aria-hidden="true"></span>수업에서 하는 것</h3>
+      <ul class="steps">
+        <li><span class="num" aria-hidden="true">1</span><span><b>AI 비서 첫걸음</b><span class="txt">어려운 용어 없이, 스마트폰 하나로 기본부터 따라 합니다.</span></span></li>
+        <li><span class="num" aria-hidden="true">2</span><span><b>내 가게 홍보 글 만들기</b><span class="txt">가게·메뉴·행사 이야기를 넣어 홍보 글을 AI와 함께 써 봅니다.</span></span></li>
+        <li><span class="num" aria-hidden="true">3</span><span><b>결과물 하나 들고 가기</b><span class="txt">수업이 끝나면 오늘부터 바로 쓸 수 있는 결과물이 손에 남습니다.</span></span></li>
+      </ul>
+    </div>
+
     <div class="card">
       <h3 id="class-info-title"><span class="dot" aria-hidden="true"></span>수업 안내</h3>
       <ul class="info">
