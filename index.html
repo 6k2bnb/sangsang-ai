@@ -422,6 +422,31 @@
     *{transition:none !important}
   }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XQZD6M1VCK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XQZD6M1VCK');
+
+  // 신청 폼 링크 클릭 집계: form_click 이벤트 (form_type / link_position)
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="docs.google.com/forms/"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var formType = href.indexOf('1FAIpQLScTbevqjRilixV8EUvRw_f03B7WkkXrRQWjna1saKdAMG0q-A') !== -1 ? 'consulting' : 'ai_class';
+    var linkPosition = a.closest('.bar') ? 'bottom_bar'
+      : a.closest('header.hero') ? 'hero'
+      : a.closest('#visit-ai') ? 'consulting'
+      : a.closest('section') ? 'class_info'
+      : 'other';
+    gtag('event', 'form_click', {
+      form_type: formType,
+      link_position: linkPosition
+    });
+  });
+</script>
 </head>
 <body>
 
