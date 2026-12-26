@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 교실 · 찾아가는 AI 컨설팅 | 상상퓨처프랜드</title>
-<meta name="description" content="상상퓨처프랜드 AI 교실(12월 26일 주말반, 12월 29일 평일반)과 찾아가는 AI 컨설팅 안내. 사장님 가게로 직접 찾아갑니다.">
+<meta name="description" content="상상퓨처프랜드 AI 교실(평일반 12월 29일·1월 5일, 주말반 1월 10일)과 찾아가는 AI 컨설팅 안내. 사장님 가게로 직접 찾아갑니다.">
 <meta name="theme-color" content="#2B2660">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI 교실 · 찾아가는 AI 컨설팅 | 상상퓨처프랜드">
@@ -432,7 +432,9 @@
   @media (min-width:640px){
     body{font-size:18px}
     h1.hero-title{font-size:40px}
-    .sessions{grid-template-columns:1fr 1fr}
+    .sessions{grid-template-columns:repeat(3,1fr)}
+    .session{padding:14px 14px;gap:10px}
+    .session .when{font-size:17.5px}
     .plans{grid-template-columns:1fr 1fr}
     .plan.feature{grid-column:1 / -1}
     .bar a{font-size:18px;min-height:56px}
@@ -492,12 +494,16 @@
 
     <div class="sessions">
       <div class="session">
-        <span class="no">1회차 · 주말반</span>
-        <span class="when">12월 26일(토) 오후&nbsp;2시<small>초보자용 · 같은 내용</small></span>
+        <span class="no">평일반</span>
+        <span class="when">12월 29일(화) 오후&nbsp;2시<small>초보자용 · 같은 내용</small></span>
       </div>
       <div class="session">
-        <span class="no">1회차 · 평일반</span>
-        <span class="when">12월 29일(화) 오후&nbsp;2시<small>초보자용 · 같은 내용</small></span>
+        <span class="no">평일반</span>
+        <span class="when">1월 5일(화) 오후&nbsp;2시<small>초보자용 · 같은 내용</small></span>
+      </div>
+      <div class="session">
+        <span class="no">주말반</span>
+        <span class="when">1월 10일(일) 오후&nbsp;2시<small>초보자용 · 같은 내용</small></span>
       </div>
     </div>
     <img class="ill" src="img/class.jpg" width="1200" height="675" loading="eager" fetchpriority="high"
