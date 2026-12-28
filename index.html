@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 교실 · 찾아가는 AI 컨설팅 | 상상퓨처프랜드</title>
-<meta name="description" content="상상퓨처프랜드 AI 교실(평일반 12월 29일·1월 5일, 주말반 1월 10일)과 찾아가는 AI 컨설팅 안내. 사장님 가게로 직접 찾아갑니다.">
+<meta name="description" content="상상퓨처프랜드 AI 교실(평일반 12월 29일 마감·1월 5일, 주말반 1월 10일)과 찾아가는 AI 컨설팅 안내. 사장님 가게로 직접 찾아갑니다.">
 <meta name="theme-color" content="#2B2660">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI 교실 · 찾아가는 AI 컨설팅 | 상상퓨처프랜드">
@@ -122,6 +122,17 @@
   }
   .session .when{font-size:19px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
   .session .when small{display:block;font-size:13.5px;font-weight:600;color:#D9D1FF;letter-spacing:.01em}
+  .session.closed{background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.3)}
+  .session.closed .no{background:rgba(255,255,255,.5);color:var(--indigo)}
+  .session.closed .when{color:rgba(255,255,255,.62)}
+  .session.closed .when small{color:rgba(217,209,255,.68)}
+  .session .closed-tag{
+    display:inline-block;vertical-align:middle;
+    margin-left:8px;padding:1px 10px 2px;
+    font-size:13px;font-weight:800;line-height:1.45;letter-spacing:.06em;
+    color:#FFE7A8;background:rgba(185,138,46,.3);border:1px solid rgba(255,220,140,.6);
+    border-radius:999px;white-space:nowrap;
+  }
 
   /* generic card */
   .card{
@@ -493,9 +504,9 @@
     <p class="hero-lead">스마트폰 속에, 나보다 똑똑한 AI 비서 한 명.</p>
 
     <div class="sessions">
-      <div class="session">
+      <div class="session closed">
         <span class="no">평일반</span>
-        <span class="when">12월 29일(화) 오후&nbsp;2시<small>초보자용</small></span>
+        <span class="when">12월 29일(화) 오후&nbsp;2시<span class="closed-tag">마감</span><small>초보자용</small></span>
       </div>
       <div class="session">
         <span class="no">평일반</span>
