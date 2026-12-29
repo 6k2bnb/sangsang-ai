@@ -322,6 +322,69 @@
   .video-more{margin-top:12px;text-align:center;font-size:14.5px;font-weight:700}
   .video-more a{color:var(--indigo);text-decoration:none}
   .video-more a:active{opacity:.8}
+  .visit-video{text-align:left;margin:18px 0 14px}
+
+  /* ---------- birthday banner (only with ?bday) ---------- */
+  .bday{
+    position:relative;overflow:hidden;
+    padding:14px 16px;
+    text-align:center;
+    color:#4A3411;
+    background:
+      radial-gradient(90% 130% at 10% 0%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 62%),
+      linear-gradient(135deg,#FFF9EF 0%,#FDEDD6 50%,#F8DCBD 100%);
+    border-bottom:1px solid #EBC995;
+    box-shadow:0 8px 20px -14px rgba(185,138,46,.5);
+  }
+  .bday[hidden]{display:none}
+  .bday::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,#F1D48E 0%,#C9973A 50%,#F1D48E 100%);
+  }
+  .bday-inner{
+    display:inline-flex;align-items:center;gap:12px;
+    max-width:720px;text-align:left;
+  }
+  .bday-icon{
+    flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;line-height:1;
+    background:rgba(255,255,255,.85);
+    border:1px solid #F0D6A8;
+    box-shadow:0 4px 10px -6px rgba(185,138,46,.55);
+    animation:bday-float 2.8s ease-in-out infinite;
+  }
+  .bday-confetti{
+    position:absolute;top:-10px;width:7px;height:7px;border-radius:50%;
+    pointer-events:none;opacity:0;
+    animation:bday-fall 5.6s linear infinite;
+  }
+  .bday-confetti.c1{left:10%;background:#F2C15C;animation-delay:.2s}
+  .bday-confetti.c2{left:24%;width:6px;height:6px;background:#F4A98B;animation-delay:1.6s;animation-duration:6.2s}
+  .bday-confetti.c3{left:76%;background:#E9B04C;animation-delay:.9s}
+  .bday-confetti.c4{left:90%;width:6px;height:6px;background:#F4A98B;animation-delay:2.6s;animation-duration:6.4s}
+  .bday-confetti.c5{left:52%;width:5px;height:5px;background:#D9A441;animation-delay:3.4s;animation-duration:6.8s}
+  @keyframes bday-float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-4px)}
+  }
+  @keyframes bday-fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    12%{opacity:.75}
+    80%{opacity:.55}
+    100%{transform:translateY(120px) rotate(220deg);opacity:0}
+  }
+  .bday-title{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:#3E2B0C}
+  .bday-msg{margin-top:1px;font-size:15px;font-weight:600;line-height:1.45;color:#5A4218}
+  .bday-sign{margin-top:2px;font-size:13px;font-weight:600;line-height:1.45;color:#7A5716;letter-spacing:.01em}
+  @media (min-width:640px){
+    .bday{padding:16px 16px}
+    .bday-inner{gap:14px}
+    .bday-icon{width:44px;height:44px;font-size:24px}
+    .bday-title{font-size:24px}
+    .bday-msg{font-size:16px}
+    .bday-sign{font-size:13.5px}
+  }
 
   /* highlight band */
   .band{
@@ -448,6 +511,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
+    .bday-icon,.bday-confetti{animation:none !important}
   }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -477,6 +541,32 @@
 </script>
 </head>
 <body>
+
+<!-- 생일 축하 배너: 주소에 ?bday 또는 ?bday=1 이 있을 때만 표시 (?bday=0, ?bday=false 는 숨김) -->
+<aside class="bday" id="bday-banner" aria-label="생일 축하" hidden>
+  <span class="bday-confetti c1" aria-hidden="true"></span>
+  <span class="bday-confetti c2" aria-hidden="true"></span>
+  <span class="bday-confetti c3" aria-hidden="true"></span>
+  <span class="bday-confetti c4" aria-hidden="true"></span>
+  <span class="bday-confetti c5" aria-hidden="true"></span>
+  <div class="bday-inner">
+    <span class="bday-icon" aria-hidden="true">🎂</span>
+    <div class="bday-text">
+      <p class="bday-title">생일 축하드립니다</p>
+      <p class="bday-msg">가장 행복한 하루가 되시길 바랍니다.</p>
+      <p class="bday-sign">항상 상상퓨처프랜드 이동수가 응원합니다.</p>
+    </div>
+  </div>
+</aside>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    if (!params.has('bday')) return;
+    var value = (params.get('bday') || '').toLowerCase();
+    if (value === '0' || value === 'false') return;
+    document.getElementById('bday-banner').hidden = false;
+  })();
+</script>
 
 <nav class="jump" aria-label="바로 가기">
   <div class="wrap">
@@ -618,6 +708,18 @@
     <div class="sec-head">
       <h2 class="sec-title" id="visit-title">찾아가는 AI 컨설팅</h2>
       <p class="sec-sub">사장님 가게로 직접 찾아갑니다.</p>
+      <div class="card video-card visit-video">
+        <h3><span class="dot" aria-hidden="true"></span>2분 만에 보는 찾아가는 AI 컨설팅</h3>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/Feh448M32DI"
+                  title="사장님 가게로 찾아갑니다 — 찾아가는 AI 컨설팅 | 상상퓨처프랜드"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <p class="video-more"><a href="https://youtu.be/Feh448M32DI" target="_blank" rel="noopener noreferrer">유튜브에서 크게 보기 →</a></p>
+      </div>
       <p class="sec-lead">2시간만 배우면 누구나 다 할 수 있습니다.<br>가게 홍보, 제품·메뉴 홍보를 AI 비서로 직접 해 봅니다.</p>
     </div>
 
